@@ -5,14 +5,12 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: jugeeya/cargo-skyline:2.1.0
     steps:
       - uses: actions/checkout@v4
+      - name: Instalar cargo-skyline
+        run: cargo install cargo-skyline
       - name: Compilar
-        run: PATH=$PATH:/root/.cargo/bin /root/.cargo/bin/cargo skyline build --release
-        env:
-          HOME: /root
+        run: echo yes | cargo skyline build --release
       - name: Guardar el plugin
         uses: actions/upload-artifact@v4
         with:
