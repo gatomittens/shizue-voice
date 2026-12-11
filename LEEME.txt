@@ -1,0 +1,21 @@
+PLUGIN DE VOZ PARA CANELA (version 2) - SIN COMPILAR NI PROBAR
+
+Que hace: cada cuadro mira que movimiento o estado tiene Canela (agente "shizue") y, al empezar,
+reproduce la voz vc_shizue_* que corresponde: ataques, especiales, burlas, saltos, dano, KO y
+star KO. NO reemplaza scripts, asi que los efectos originales se conservan.
+La tabla de movimientos y voces esta al inicio de src/lib.rs. Usalo junto con el zip
+'canela_voces_separadas' (efectos originales + entradas vc_shizue).
+El star KO se decide por la altura (Y_ESTRELLA en lib.rs): es una aproximacion.
+
+Para compilar (en tu PC, con internet):
+ 1. Instala Git (https://git-scm.com/download/win) y Rust (https://rustup.rs).
+    Si el instalador de Rust pide las "Build Tools de Visual Studio" (C++), aceptalas.
+ 2. En una terminal (PowerShell):   cargo install cargo-skyline
+ 3. Despues:                        cargo skyline update-std
+    (OJO: NO uses "cargo skyline install": ese comando manda el plugin a una consola por red.)
+ 4. En esta carpeta:                cargo skyline build --release
+    Genera libcanela_voz.nro en target\aarch64-skyline-switch\release\
+ 5. Copia ese .nro a la carpeta donde esta libarcropolis.nro (busca ese archivo en tu PC).
+    Ahi tambien tiene que estar el plugin de Smashline (en la pagina de Releases de Smashline en GitHub).
+
+Si cualquier paso falla, copia el mensaje de error completo y pegamelo.
