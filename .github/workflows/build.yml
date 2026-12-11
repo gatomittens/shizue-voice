@@ -5,12 +5,15 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
+    container:
+      image: jugeeya/cargo-skyline:3.2.0-no-dkp
     steps:
       - uses: actions/checkout@v4
-      - name: Instalar cargo-skyline
-        run: cargo install cargo-skyline
       - name: Compilar
-        run: echo yes | cargo skyline build --release
+        run: PATH=$PATH:/root/.cargo/bin cargo-skyline skyline build --release
+        env:
+          HOME: /root
       - name: Guardar el plugin
         uses: actions/upload-artifact@v4
         with:
