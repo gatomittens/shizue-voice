@@ -3,13 +3,28 @@ on:
   push:
   workflow_dispatch:
 jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar Cargo.lock compatible con el Rust viejo de Skyline
+        run: CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=fallback cargo generate-lockfile
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lock
+          path: Cargo.lock
   build:
+    needs: lock
     runs-on: ubuntu-latest
     timeout-minutes: 40
     container:
       image: jugeeya/cargo-skyline:3.2.0-no-dkp
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: lock
       - name: Compilar
         run: PATH=$PATH:/root/.cargo/bin cargo-skyline skyline build --release
         env:
