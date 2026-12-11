@@ -2,6 +2,7 @@
 name = "canela_voz"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.70"
 
 [package.metadata.skyline]
 titleid = "01006A800016E000"
