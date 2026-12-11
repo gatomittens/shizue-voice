@@ -6,11 +6,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: jugeeya/cargo-skyline:2.0.0-dkp
+      image: jugeeya/cargo-skyline:2.1.0
     steps:
       - uses: actions/checkout@v4
       - name: Compilar
-        run: cargo skyline build --release
+        run: PATH=$PATH:/root/.cargo/bin /root/.cargo/bin/cargo skyline build --release
+        env:
+          HOME: /root
       - name: Guardar el plugin
         uses: actions/upload-artifact@v4
         with:
