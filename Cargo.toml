@@ -10,9 +10,12 @@ titleid = "01006A800016E000"
 crate-type = ["cdylib"]
 
 [dependencies]
-skyline = { git = "https://github.com/ultimate-research/skyline-rs.git" }
-smash = { git = "https://github.com/blu-dev/smash-rs.git" }
-smashline = { git = "https://github.com/blu-dev/smashline.git" }
+skyline = { git = "https://github.com/ultimate-research/skyline-rs" }
+skyline_smash = { git = "https://github.com/ultimate-research/skyline-smash.git", features = ["weak_l2cvalue"] }
+smashline = { git = "https://github.com/HDR-Development/smashline" }
+
+[profile.dev]
+panic = "abort"
 
 [profile.release]
 panic = "abort"
