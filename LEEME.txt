@@ -1,21 +1,29 @@
-PLUGIN DE VOZ PARA CANELA (version 2) - SIN COMPILAR NI PROBAR
+PLUGIN DE VOZ PARA CANELA (version 3) - NO PROBADO EN EL JUEGO
 
-Que hace: cada cuadro mira que movimiento o estado tiene Canela (agente "shizue") y, al empezar,
-reproduce la voz vc_shizue_* que corresponde: ataques, especiales, burlas, saltos, dano, KO y
-star KO. NO reemplaza scripts, asi que los efectos originales se conservan.
-La tabla de movimientos y voces esta al inicio de src/lib.rs. Usalo junto con el zip
-'canela_voces_separadas' (efectos originales + entradas vc_shizue).
-El star KO se decide por la altura (Y_ESTRELLA en lib.rs): es una aproximacion.
+Que hace: cada cuadro mira el estado y el movimiento de Canela (agente "shizue") y reproduce la voz
+vc_shizue_* que corresponde: ataques, especiales, burlas, salto en el aire, dano, KO y star KO.
+NO reemplaza scripts, asi que los efectos de sonido originales se conservan.
+Se usa junto con vc_shizue_c00.nus3bank y vc_shizue_c00.nus3audio (las voces de Ness renombradas).
 
-Para compilar (en tu PC, con internet):
- 1. Instala Git (https://git-scm.com/download/win) y Rust (https://rustup.rs).
-    Si el instalador de Rust pide las "Build Tools de Visual Studio" (C++), aceptalas.
- 2. En una terminal (PowerShell):   cargo install cargo-skyline
- 3. Despues:                        cargo skyline update-std
-    (OJO: NO uses "cargo skyline install": ese comando manda el plugin a una consola por red.)
- 4. En esta carpeta:                cargo skyline build --release
-    Genera libcanela_voz.nro en target\aarch64-skyline-switch\release\
- 5. Copia ese .nro a la carpeta donde esta libarcropolis.nro (busca ese archivo en tu PC).
-    Ahi tambien tiene que estar el plugin de Smashline (en la pagina de Releases de Smashline en GitHub).
+Que cambio respecto a la version 2
+ - Cada voz suena UNA sola vez por movimiento (antes podia repetirse durante la hitlag).
+ - La voz suena unos cuadros despues de empezar el movimiento, para coincidir con el golpe.
+ - Dano, salir volando y KO no se duplican si el juego ya esta reproduciendo una voz.
+ - El workflow usa la imagen de Docker con la que Smashline compila sus propios .nro. La imagen vieja
+   (jugeeya/cargo-skyline) era la que daba el error "feature edition2021 is required".
 
-Si cualquier paso falla, copia el mensaje de error completo y pegamelo.
+Como compilar (sin instalar nada en tu PC)
+ 1. Sube estos archivos a tu repositorio de GitHub (Add file > Upload files), conservando las carpetas
+    src y .github/workflows. Reemplaza los que ya existen.
+ 2. En la pestana Actions, abre la ejecucion "Compilar plugin" y espera a que termine (puede tardar 10-20 min).
+ 3. Abajo, en Artifacts, descarga "canela_voz". Dentro esta libcanela_voz.nro.
+ 4. Copia ese .nro a la carpeta donde esta libarcropolis.nro (busca ese archivo en tu PC).
+    Ahi tambien tiene que estar libsmashline_plugin.nro (en la pagina de Releases de Smashline en GitHub).
+ 5. Deja vc_shizue_c00.nus3bank y vc_shizue_c00.nus3audio en sound/bank/fighter_voice/ de tu mod.
+
+Ajustes (al inicio de src/lib.rs)
+ - MOVIMIENTOS: que voz suena en cada movimiento y en que cuadro. Cambialos a tu gusto.
+ - VOCES_DE_ESTADO: si al probar ya oyes el dano y el KO sin el plugin, ponlo en false.
+ - Y_ESTRELLA: altura a partir de la cual un KO cuenta como star KO (es una aproximacion).
+
+Si la compilacion falla, copia el mensaje de error de la pestana Actions (el paso "Compilar") y pegamelo.
